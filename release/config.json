@@ -1,0 +1,6 @@
+{
+  "ItemWeightReduction": {
+    "Enabled": true,
+    "WeightReducedByPercent": 90
+  }
+}

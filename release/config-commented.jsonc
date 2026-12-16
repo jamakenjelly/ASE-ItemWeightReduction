@@ -1,0 +1,25 @@
+{
+  "ItemWeightReduction": {
+    // Enables the plugin.
+    "Enabled": true,
+
+    // Weight reduction applied to every item, everywhere, all the time -
+    // old items already in a save, newly crafted/looted/spawned/admin-
+    // given items, armor and saddles whose weight scales with quality,
+    // all of it. 0 = no reduction. This is a flat, global percentage -
+    // there is no per-item-type override or ignore list.
+    //
+    // Works by hooking UPrimalItem.GetItemWeight (the function every
+    // weight query in the game actually calls) and scaling whatever it
+    // returns, rather than editing a stored default value. Two earlier
+    // approaches were tried and replaced: hooking item creation directly
+    // crashed the server repeatedly resolving an item's class name at
+    // runtime; editing each item class's own default weight once at
+    // world load avoided that crash but silently missed two categories -
+    // items with a Blueprint-computed weight override (which ignore the
+    // class default entirely) and any item instance that already existed
+    // in the save before the plugin ran. Hooking the query itself doesn't
+    // have either gap, and still makes no engine name-resolution call.
+    "WeightReducedByPercent": 90
+  }
+}

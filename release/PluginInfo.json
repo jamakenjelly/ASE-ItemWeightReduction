@@ -1,0 +1,6 @@
+{
+  "FullName": "ItemWeightReduction",
+  "Description": "Reduces item carry weight by a configurable percentage, globally or per item class, applied when items are created.",
+  "Version": 1.0,
+  "MinApiVersion": 3.56
+}
